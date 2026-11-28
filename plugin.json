@@ -1,0 +1,156 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "feishu-suite",
+  "displayName": "Feishu / Lark",
+  "version": "0.1.0",
+  "description": "Feishu & Lark link preview cards (Docx, Wiki, Bitable, Sheets, Slides) and @ document mentions for Kettu.",
+  "license": "MIT",
+  "keywords": ["feishu", "lark", "docs", "wiki", "bitable", "kettu"],
+  "extensions": {
+    "sh.kettu": {
+      "format": 1,
+      "title": {
+        "en": "Feishu / Lark",
+        "zh-CN": "飞书 / Lark"
+      },
+      "description": {
+        "en": "Preview Feishu/Lark links as rich cards in chat and @mention cloud docs as context.",
+        "zh-CN": "在对话中将飞书 / Lark 链接展示为富文本卡片，并支持通过 @ 引用云文档内容作为上下文。"
+      },
+      "script": "./sh.kettu/main.js",
+      "api": 1,
+      "permissions": [
+        "network:*.feishu.cn",
+        "network:feishu.cn",
+        "network:*.larksuite.com",
+        "network:larksuite.com",
+        "prompt.attach"
+      ],
+      "settings": [
+        {
+          "key": "edition",
+          "type": "select",
+          "title": "默认平台版本 / Edition",
+          "description": "当无法从链接域名推断时使用的开放平台接口域（open.feishu.cn 或 open.larksuite.com）。",
+          "default": "feishu",
+          "options": [
+            { "value": "feishu", "title": "飞书中国版 (feishu.cn)" },
+            { "value": "lark", "title": "Lark 国际版 (larksuite.com)" }
+          ]
+        },
+        {
+          "key": "appId",
+          "type": "string",
+          "title": "App ID",
+          "description": "飞书开放平台自建应用的 App ID（如 cli_xxxxxxxx）。",
+          "required": true
+        },
+        {
+          "key": "appSecret",
+          "type": "secret",
+          "title": "App Secret",
+          "description": "飞书开放平台自建应用的 App Secret，仅保存在系统钥匙串中。",
+          "required": true
+        },
+        {
+          "key": "fetchSummary",
+          "type": "boolean",
+          "title": "抓取文档正文摘要",
+          "description": "在链接卡片中额外拉取云文档前 400 字内容摘要（需开启 docx:document:readonly 权限）。",
+          "default": true
+        }
+      ],
+      "links": [
+        {
+          "id": "docx",
+          "patterns": [
+            "https://*.feishu.cn/docx/{token}",
+            "https://*.feishu.cn/docs/{token}",
+            "https://feishu.cn/docx/{token}",
+            "https://feishu.cn/docs/{token}",
+            "https://*.larksuite.com/docx/{token}",
+            "https://*.larksuite.com/docs/{token}"
+          ],
+          "icon": "file"
+        },
+        {
+          "id": "wiki",
+          "patterns": [
+            "https://*.feishu.cn/wiki/{token}",
+            "https://feishu.cn/wiki/{token}",
+            "https://*.larksuite.com/wiki/{token}"
+          ],
+          "icon": "folder"
+        },
+        {
+          "id": "bitable",
+          "patterns": [
+            "https://*.feishu.cn/base/{token}",
+            "https://feishu.cn/base/{token}",
+            "https://*.larksuite.com/base/{token}"
+          ],
+          "icon": "database"
+        },
+        {
+          "id": "sheet",
+          "patterns": [
+            "https://*.feishu.cn/sheets/{token}",
+            "https://feishu.cn/sheets/{token}",
+            "https://*.larksuite.com/sheets/{token}"
+          ],
+          "icon": "list"
+        },
+        {
+          "id": "slides",
+          "patterns": [
+            "https://*.feishu.cn/slides/{token}",
+            "https://*.larksuite.com/slides/{token}"
+          ],
+          "icon": "chart"
+        },
+        {
+          "id": "mindnote",
+          "patterns": [
+            "https://*.feishu.cn/mindnotes/{token}",
+            "https://*.larksuite.com/mindnotes/{token}"
+          ],
+          "icon": "sparkles"
+        },
+        {
+          "id": "file",
+          "patterns": [
+            "https://*.feishu.cn/file/{token}",
+            "https://*.larksuite.com/file/{token}"
+          ],
+          "icon": "file"
+        }
+      ],
+      "mentions": [
+        {
+          "id": "feishu-docs",
+          "title": {
+            "en": "Feishu Docs",
+            "zh-CN": "飞书云文档"
+          },
+          "icon": "file"
+        }
+      ],
+      "views": [
+        {
+          "id": "connection",
+          "kind": "detail",
+          "title": {
+            "en": "Connection",
+            "zh-CN": "连接状态"
+          },
+          "description": {
+            "en": "Verify Feishu App credentials and token cache.",
+            "zh-CN": "检查飞书应用凭据与 Token 缓存状态。"
+          },
+          "icon": "info",
+          "page": true
+        }
+      ]
+    }
+  }
+}

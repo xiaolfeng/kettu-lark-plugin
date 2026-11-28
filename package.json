@@ -1,0 +1,24 @@
+{
+  "name": "kettu-lark-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kettu plugin for Feishu / Lark link preview cards and @ document mentions.",
+  "license": "MIT",
+  "author": "XiaoLFeng",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaolfeng/kettu-lark-plugin.git"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "check": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.0"
+  }
+}
