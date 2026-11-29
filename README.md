@@ -39,11 +39,13 @@ dist/
 
 ### 安装到 Kettu
 
-1. 打开 Kettu → **Marketplace（市场）** → **已安装（Installed）** → **添加** → **从文件夹添加**；
-2. 选择本项目构建生成的 `dist` 目录（即 `./dist`）；
-3. 确认权限审批卡后完成安装；
-4. 在插件页填入飞书开放平台自建应用的 **App ID** 和 **App Secret**，点击 **测试连接并刷新 Token** 验证即可；
-5. 后续修改源码后，执行 `pnpm build`，再在 Kettu 插件页点击 **Reload（重新加载）** 即可生效。
+- **方式 A（本地文件夹调试）**：
+  1. 打开 Kettu → **Marketplace（市场）** → **已安装（Installed）** → **添加** → **从文件夹添加**；
+  2. 选择本项目构建生成的 `dist` 目录（即 `./dist`，不要直接选根目录，因为本地根目录含 `node_modules` 软链会被拦截）；
+- **方式 B（从 GitHub 仓库地址安装）**：
+  - `pnpm build` 会同步生成根目录的 `sh.kettu/main.js`（已纳入 Git 跟踪，GitHub 归档包中不含 `node_modules`），推送到 GitHub 后即可在 Kettu 直接输入仓库 URL 安装；
+- 确认权限审批卡后，在插件页填入飞书开放平台自建应用的 **App ID** 和 **App Secret**，点击 **测试连接并刷新 Token** 验证即可；
+- 后续修改源码后，执行 `pnpm build`，再在 Kettu 插件页点击 **Reload（重新加载）** 即可生效。
 
 ---
 

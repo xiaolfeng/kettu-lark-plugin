@@ -81,12 +81,16 @@ function ensureDefaultIcon(filePath) {
 async function main() {
   ensureDefaultIcon(path.join(assetsDir, 'icon.png'))
 
+  const rootScriptDir = path.join(root, 'sh.kettu')
+  mkdirSync(rootScriptDir, { recursive: true })
+
   rmSync(distDir, { recursive: true, force: true })
   mkdirSync(path.join(distDir, 'sh.kettu'), { recursive: true })
 
+  const rootOutfile = path.join(rootScriptDir, 'main.js')
   await esbuild.build({
     entryPoints: [path.join(root, 'src/main.ts')],
-    outfile: path.join(distDir, 'sh.kettu/main.js'),
+    outfile: rootOutfile,
     bundle: true,
     platform: 'neutral',
     format: 'cjs',
@@ -95,6 +99,8 @@ async function main() {
     sourcemap: false,
     legalComments: 'none',
   })
+
+  cpSync(rootOutfile, path.join(distDir, 'sh.kettu/main.js'))
 
   const manifest = readFileSync(path.join(root, 'plugin.json'), 'utf8')
   JSON.parse(manifest)
@@ -105,7 +111,7 @@ async function main() {
     cpSync(iconSrc, path.join(distDir, 'assets/icon.png'))
   }
 
-  console.log(`Built Kettu plugin package into ${distDir}`)
+  console.log(`Built Kettu plugin script (${rootOutfile}) and package (${distDir})`)
 }
 
 main().catch((error) => {
